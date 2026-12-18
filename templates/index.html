@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="AynL6DWGNELdfWDpn1JMNfveY2FwaHjxF02tHPhZrOI" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ronald Realtors | Find Your Perfect Property</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RONALD <span>REALTORS</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Find A Place To Call Home</h1>
+        <p>Discover quality properties for rent and sale across Kenya.</p>
+    </div>
+</section>
+
+<div class="search-box">
+    <h2>Find Your Property</h2>
+
+    <form action="/" method="GET">
+
+        <input type="text" name="location"
+               placeholder="Enter location e.g. Westlands">
+
+        <select name="purpose">
+            <option value="">Rent or Buy</option>
+            <option value="Rent">For Rent</option>
+            <option value="Sale">For Sale</option>
+        </select>
+
+        <select name="bedrooms">
+            <option value="">Any Bedrooms</option>
+            <option value="1">1 Bedroom</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+            <option value="5">5 Bedrooms</option>
+        </select>
+
+        <input type="number" name="min_price"
+               placeholder="Minimum price (KSh)">
+
+        <input type="number" name="max_price"
+               placeholder="Maximum price (KSh)">
+
+        <button type="submit">SEARCH PROPERTIES</button>
+
+    </form>
+</div>
+
+<section class="section" id="properties">
+
+    <h2>Featured Properties</h2>
+
+    <p class="section-intro">
+        Explore some of our available properties.
+    </p>
+
+    <div class="property-grid">
+
+        {% for property in properties %}
+
+        <a href="{{ url_for('property_details', property_id=property.id) }}"
+           class="property-link">
+
+            <div class="property-card">
+
+                <img src="{{ property.image }}"
+                     alt="{{ property.title }}">
+
+                <div class="property-info">
+
+                    <h3>{{ property.title }}</h3>
+
+                    <p class="location">
+                        📍 {{ property.location }}
+                    </p>
+
+                    <p class="price">
+                        KSh {{ "{:,.0f}".format(property.price) }}
+                    </p>
+
+                    <p class="details">
+                        {{ property.bedrooms }} Bedrooms |
+                        {{ property.type }} |
+                        {{ property.purpose }}
+                    </p>
+
+                </div>
+            </div>
+        </a>
+
+        {% else %}
+
+        <div class="empty">
+            No properties found. Try changing your search.
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+<footer id="contact">
+    <h3>RONALD <span>REALTORS</span></h3>
+    <p>Your Trusted Property Partner</p>
+    <br>
+    <p>© 2026 Ronald Realtors. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

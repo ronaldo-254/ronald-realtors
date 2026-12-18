@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ property.title }} | Ronald Realtors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">
+        RONALD <span>REALTORS</span>
+    </a>
+</header>
+
+<div class="container">
+
+    <img class="property-image"
+         src="{{ property.image }}"
+         alt="{{ property.title }}">
+
+    <div class="details">
+
+        <h1>{{ property.title }}</h1>
+
+        <p>📍 {{ property.location }}</p>
+
+        <div class="price">
+            KSh {{ "{:,.0f}".format(property.price) }}
+        </div>
+
+        <p>
+            {{ property.bedrooms }} Bedrooms |
+            {{ property.type }} |
+            {{ property.purpose }}
+        </p>
+
+        <p class="description">
+            {{ property.description }}
+        </p>
+
+        <a class="contact"
+           href="https://wa.me/254700000000?text=Hello%20Ronald%20Realtors%2C%20I%20am%20interested%20in%20{{ property.title | urlencode }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            Enquire About This Property
+        </a>
+
+        <br>
+
+        <a href="/" class="back">
+            ← Back to Properties
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>RONALD REALTORS | Your Trusted Property Partner</p>
+</footer>
+
+</body>
+</html>
