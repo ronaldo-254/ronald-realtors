@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Ronald Realtors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+            color: #172033;
+        }
+        header {
+            background: #10243a;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        a, button {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add {
+            background: #d6a84f;
+            color: #10243a;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .edit { background: #10243a; color: white; }
+        .delete { background: #c0392b; color: white; border: none; }
+        .logout { background: white; color: #10243a; border: none; }
+        .property {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .property img {
+            width: 100%;
+            max-width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h2>Ronald Realtors Admin</h2>
+        <p>Manage your property listings</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token"
+               value="{{ session.csrf_token }}">
+        <button class="logout">Logout</button>
+    </form>
+</header>
+
+<a class="add" href="{{ url_for('admin_add_property') }}">
+    + Add New Property
+</a>
+
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<h3>Total Listings: {{ properties|length }}</h3>
+
+{% for property in properties %}
+<div class="property">
+
+    <img src="{{ property.image }}" alt="Property image">
+
+    <h3>{{ property.title }}</h3>
+
+    <p>{{ property.location }}</p>
+
+    <p>KSh {{ "{:,}".format(property.price) }}</p>
+
+    <p>{{ property.bedrooms }} Bedrooms | {{ property.type }}</p>
+
+    <p>{{ property.purpose }}</p>
+
+    <div class="actions">
+        <a class="edit"
+           href="{{ url_for('admin_edit_property',
+                            property_id=property.id) }}">
+            Edit
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('admin_delete_property',
+                                property_id=property.id) }}"
+              onsubmit="return confirm('Delete this property?')">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ session.csrf_token }}">
+
+            <button class="delete">Delete</button>
+        </form>
+
+        <a href="{{ url_for('property_details',
+                            property_id=property.id) }}"
+           target="_blank">
+            View Listing
+        </a>
+    </div>
+
+</div>
+{% else %}
+<p>No properties have been added yet.</p>
+{% endfor %}
+
+</body>
+</html>
