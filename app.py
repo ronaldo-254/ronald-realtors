@@ -53,6 +53,16 @@ if database_url.startswith("postgres://"):
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+# DATABASE CONNECTION PROTECTION
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True,
+    "pool_recycle": 300,
+    "pool_timeout": 30,
+    "connect_args": {
+        "connect_timeout": 15
+    }
+}
+
 db = SQLAlchemy(app)
 
 print("Database configuration loaded successfully.")
@@ -140,7 +150,7 @@ with app.app_context():
                 "ALTER TABLE property ADD COLUMN media TEXT"
             )
 
-    # Only seed sample listings when explicitly enabled.
+    # Only add sample listings when explicitly enabled.
     if (
         os.environ.get("SEED_INITIAL_PROPERTIES", "").lower() == "true"
         and Property.query.count() == 0
