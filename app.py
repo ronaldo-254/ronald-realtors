@@ -37,8 +37,13 @@ cloudinary.config(
     secure=True
 )
 
-# DATABASE SETTINGS
-database_url = os.environ.get("DATABASE_URL", "sqlite:///properties.db")
+# DATABASE SETTINGS - NEON POSTGRESQL
+database_url = os.environ.get("DATABASE_URL", "").strip()
+
+if not database_url:
+    raise RuntimeError(
+        "DATABASE_URL is missing. Check your environment variables."
+    )
 
 if database_url.startswith("postgres://"):
     database_url = database_url.replace(
@@ -49,6 +54,8 @@ app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
+
+print("Database configuration loaded successfully.")
 
 
 # PROPERTY DATABASE MODEL
@@ -82,7 +89,7 @@ class Property(db.Model):
         return items
 
 
-# INITIAL LISTINGS — ONLY USED IF DATABASE IS EMPTY
+# INITIAL LISTINGS
 initial_properties = [
     {
         "title": "Luxury 3 Bedroom Apartment",
@@ -133,7 +140,11 @@ with app.app_context():
                 "ALTER TABLE property ADD COLUMN media TEXT"
             )
 
-    if Property.query.count() == 0:
+    # Only seed sample listings when explicitly enabled.
+    if (
+        os.environ.get("SEED_INITIAL_PROPERTIES", "").lower() == "true"
+        and Property.query.count() == 0
+    ):
         for item in initial_properties:
             db.session.add(Property(**item))
 
