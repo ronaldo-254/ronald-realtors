@@ -6,12 +6,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ property.title }} | Ronald Realtors</title>
+    <title>{{ property.title }} | Ronald Realtors Luxury Real Estate</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 
     <style>
+        .gallery-brand-header {
+            background: #10243a;
+            min-height: 105px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid #d6a84f;
+            text-align: center;
+        }
+
+        .gallery-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            gap: 7px;
+        }
+
+        .gallery-brand-name {
+            color: #d6a84f;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .gallery-brand-subtitle {
+            color: #ffffff;
+            font-size: 10px;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .gallery-brand-tagline {
+            color: #d6a84f;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
         .property-container {
             max-width: 1200px;
             margin: 35px auto;
@@ -146,6 +186,24 @@
         }
 
         @media(max-width: 750px) {
+            .gallery-brand-header {
+                min-height: 95px;
+            }
+
+            .gallery-brand-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+
+            .gallery-brand-subtitle {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .gallery-brand-tagline {
+                font-size: 8px;
+            }
+
             .gallery-layout {
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: 250px 150px 150px;
@@ -174,9 +232,15 @@
 
 <body>
 
-<header>
-    <a href="/" class="logo">
-        RONALD <span>REALTORS</span>
+<header class="gallery-brand-header">
+    <a href="/" class="gallery-brand">
+        <span class="gallery-brand-name">RONALD REALTORS</span>
+        <span class="gallery-brand-subtitle">
+            LUXURY REAL ESTATE
+        </span>
+        <span class="gallery-brand-tagline">
+            EXCEPTIONAL HOMES. DISTINGUISHED LIVING.
+        </span>
     </a>
 </header>
 
