@@ -36,6 +36,10 @@ cloudinary.config(
     api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
     secure=True
 )
+print("Cloudinary credentials check:")
+print("Cloud name loaded:", bool(os.environ.get("CLOUDINARY_CLOUD_NAME")))
+print("API key loaded:", bool(os.environ.get("CLOUDINARY_API_KEY")))
+print("API secret loaded:", bool(os.environ.get("CLOUDINARY_API_SECRET")))
 
 # DATABASE SETTINGS - NEON POSTGRESQL
 database_url = os.environ.get("DATABASE_URL", "").strip()
